@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-06",
  "note": "Seed data from Dhaka market reports (news), Oct to Nov 2026. Replaced automatically by scripts/update-prices.mjs.",
  "sources": {
   "TCB": {
-   "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/10/2076657e-f035-4e2a-b039-21a16bb30d1d.xlsx",
-   "date": "2026-11-29"
+   "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/11/b310e7ec-de57-471f-b60a-da64a843e39d.xlsx",
+   "date": "2026-12-06"
   }
  },
  "items": {
@@ -12,7 +12,7 @@
    "min": 25,
    "max": 30,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     25,
@@ -35,22 +35,22 @@
    "source": "estimate"
   },
   "onion": {
-   "min": 45,
-   "max": 55,
+   "min": 50,
+   "max": 65,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     45,
     55
    ],
    "month": [
-    50,
+    40,
     60
    ],
    "year": [
-    100,
-    120
+    130,
+    150
    ]
   },
   "tomato": {
@@ -75,18 +75,18 @@
    "source": "estimate"
   },
   "brinjal": {
-   "min": 50,
-   "max": 110,
+   "min": 80,
+   "max": 100,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     50,
-    100
+    110
    ],
    "month": [
-    70,
-    120
+    60,
+    100
    ],
    "year": [
     70,
@@ -94,18 +94,18 @@
    ]
   },
   "chili": {
-   "min": 80,
+   "min": 50,
    "max": 120,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
-    60,
+    80,
     120
    ],
    "month": [
-    120,
-    180
+    80,
+    160
    ],
    "year": [
     160,
@@ -219,9 +219,9 @@
   },
   "shosha": {
    "min": 50,
-   "max": 80,
+   "max": 90,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     50,
@@ -229,7 +229,7 @@
    ],
    "month": [
     60,
-    100
+    80
    ],
    "year": [
     60,
@@ -366,7 +366,7 @@
    "min": 100,
    "max": 150,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     100,
@@ -382,10 +382,10 @@
    ]
   },
   "rosun": {
-   "min": 100,
-   "max": 140,
+   "min": 110,
+   "max": 130,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     100,
@@ -396,7 +396,7 @@
     120
    ],
    "year": [
-    80,
+    60,
     140
    ]
   },
@@ -404,7 +404,7 @@
    "min": 20,
    "max": 30,
    "unit": "hali",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     20,
@@ -531,7 +531,7 @@
    "min": 350,
    "max": 550,
    "unit": "kg",
-   "date": "2026-11-29",
+   "date": "2026-12-06",
    "source": "TCB",
    "week": [
     350,
@@ -539,10 +539,6 @@
    ],
    "month": [
     350,
-    550
-   ],
-   "year": [
-    200,
     550
    ]
   }
