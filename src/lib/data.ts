@@ -3,7 +3,7 @@ export const IMG: Record<string, string> = {}
 for (const [p, url] of Object.entries(svgs)) IMG[p.split('/').pop()!.replace('.svg', '')] = url
 
 export type Unit = 'kg' | 'piece' | 'bundle' | 'hali' | 'g100'
-export type Item = { id: string; name: string; local: string; cat: 'veg' | 'leaf' | 'fruit' | 'spice' | 'dal'; unit: Unit; min: number; max: number; src: boolean; season: boolean; off: string; date?: string | null; source?: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }
+export type Item = { id: string; name: string; local: string; cat: 'veg' | 'leaf' | 'fruit' | 'spice' | 'dal'; unit: Unit; min: number; max: number; src: boolean; season: boolean; off: string; date?: string | null; source?: string; where?: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }
 
 // Preview data. src:true = Dhaka market reports, 13 to 16 Nov 2026. src:false = placeholder estimate.
 export const ITEMS: Item[] = [
@@ -133,13 +133,13 @@ export const CAT_BN: Record<string, string> = { all: 'সব', season: 'এই �
 
 /** Dhaka "today" as YYYY-MM-DD. */
 export const dhakaToday = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10)
-export type Live = { updated: string; sources: Record<string, { url: string; date: string }>; items: Record<string, { min: number; max: number; date: string | null; source: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }> }
+export type Live = { updated: string; sources: Record<string, { url: string; date: string }>; items: Record<string, { min: number; max: number; date: string | null; source: string; where?: string; url?: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }> }
 /** Merge prices.json into the item table. */
 export function applyLive(live: Live) {
   for (const [id, v] of Object.entries(live.items)) {
     const it = BY[id]
     if (!it || it.off) continue
-    it.min = v.min; it.max = v.max; it.date = v.date; it.source = v.source; it.src = v.source !== 'estimate'; it.week = v.week; it.month = v.month; it.year = v.year
+    it.min = v.min; it.max = v.max; it.date = v.date; it.source = v.source; it.where = v.where; it.src = v.source !== 'estimate'; it.week = v.week; it.month = v.month; it.year = v.year
   }
 }
 /** Freshness label for an item: today, n days ago, update pending (> 7 days), or approx. */

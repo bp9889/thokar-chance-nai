@@ -9,6 +9,8 @@
 - Every number is sanity-checked (no 3x jumps, no upside-down ranges). A bad or missing report never overwrites good data.
 - The site shows how fresh each price is: "Aj update", "2 din age update", or **Update pending** after 7 days without a fresh report. Items no report covers show "approx.".
 
+- **Daily price reader:** TCB now often posts only a scanned PDF, and many items are only in news reports. A cloud Claude agent runs every day at 3pm Dhaka, reads TCB's newest report (Excel or scan) and recent Dhaka kitchen-market news reports, and writes prices through `scripts/apply-prices.mjs`, which refuses misreads, 3x jumps, old reports and anything without a source. Its instructions are in `scripts/daily-price-reader.md`. Manage it at https://claude.ai/code/routines.
+
 Run it by hand: `npm run update-prices` (add `DEBUG=1` to print what each source returned), or use **Actions → Update prices → Run workflow** on GitHub.
 
 ## Develop

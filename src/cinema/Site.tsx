@@ -62,14 +62,16 @@ function useReveal(dep: unknown) {
   }, [dep])
 }
 
-type Src = { available: boolean; date?: string | null; source?: string; fresh: { approx: boolean; stale: boolean } }
+type Src = { available: boolean; date?: string | null; source?: string; where?: string; fresh: { approx: boolean; stale: boolean } }
 const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 /** "Dam kothay theke?": a native disclosure (keyboard friendly) that says where this item's number comes from. */
 function SourceNote({ i, className }: { i: Src; className?: string }) {
   if (!i.available) return null
   const text = i.fresh.approx || !i.date
     ? 'Approx. dam: TCB er daily report e ei jinish nai, tai eta Dhakar bazar er rough estimate. Kinar age dokane ektu jachai kore nin.'
-    : `${i.source === 'TCB' ? 'TCB (Trading Corporation of Bangladesh)' : i.source ?? 'Sarkari'} er Dhaka khuchra bazar report, ${fmtDate(i.date)}. Range ta oi report er sob theke kom ar sob theke beshi dam.${i.fresh.stale ? ' 7 din er beshi notun report ashe nai, tai dam ta purono hote pare.' : ''}`
+    : i.source === 'TCB'
+      ? `TCB (Trading Corporation of Bangladesh) er Dhaka khuchra bazar report, ${fmtDate(i.date)}. Range ta oi report er sob theke kom ar sob theke beshi dam.${i.fresh.stale ? ' 7 din er beshi notun report ashe nai, tai dam ta purono hote pare.' : ''}`
+      : `${i.source ?? 'Khobor'} er bazar dor report${i.where ? ` (${i.where})` : ''}, ${fmtDate(i.date)}. Range ta oi report e jemon chilo.${i.fresh.stale ? ' 7 din er beshi notun report ashe nai, tai dam ta purono hote pare.' : ''}`
   return (
     <details className={cn('group text-sm', className)}>
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold underline decoration-dotted underline-offset-4 [&::-webkit-details-marker]:hidden">
