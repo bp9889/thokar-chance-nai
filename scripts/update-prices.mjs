@@ -76,6 +76,13 @@ const MATCH = {
   anaros: { any: ['আনারস'] },
   boroi: { any: ['বরই', 'কুল'] },
   khejur: { any: ['খেজুর'] },
+  // Dal (TCB section ডাল)
+  moshur_boro: { any: ['মশুর ডাল (বড় দানা)', 'মসুর ডাল (বড় দানা)'] },
+  moshur_majhari: { any: ['মশুর ডাল (মাঝারি দানা)', 'মসুর ডাল (মাঝারি দানা)'] },
+  moshur_choto: { any: ['মশুর ডাল (ছোট দানা)', 'মসুর ডাল (ছোট দানা)'] },
+  mug_dal: { any: ['মুগ ডাল'] },
+  anchor_dal: { any: ['এ্যাংকর ডাল', 'অ্যাংকর ডাল', 'অ্যাঙ্কর ডাল'] },
+  chola: { any: ['ছোলা'], skip: ['ডাল', 'বুট'] },
 }
 
 /** The row for an item, or null. */

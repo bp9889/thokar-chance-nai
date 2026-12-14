@@ -541,6 +541,141 @@
     350,
     550
    ]
+  },
+  "moshur_boro": {
+   "min": 90,
+   "max": 100,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    90,
+    100
+   ],
+   "month": [
+    90,
+    100
+   ],
+   "year": [
+    85,
+    110
+   ]
+  },
+  "moshur_majhari": {
+   "min": 115,
+   "max": 120,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    115,
+    120
+   ],
+   "month": [
+    115,
+    120
+   ],
+   "year": [
+    115,
+    140
+   ]
+  },
+  "moshur_choto": {
+   "min": 150,
+   "max": 160,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    150,
+    160
+   ],
+   "month": [
+    150,
+    160
+   ],
+   "year": [
+    150,
+    160
+   ]
+  },
+  "mug_dal": {
+   "min": 130,
+   "max": 170,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    130,
+    170
+   ],
+   "month": [
+    130,
+    170
+   ],
+   "year": [
+    140,
+    180
+   ]
+  },
+  "anchor_dal": {
+   "min": 60,
+   "max": 75,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    60,
+    75
+   ],
+   "month": [
+    60,
+    75
+   ],
+   "year": [
+    60,
+    75
+   ]
+  },
+  "chola": {
+   "min": 110,
+   "max": 120,
+   "unit": "kg",
+   "date": "2026-12-06",
+   "source": "TCB",
+   "week": [
+    110,
+    120
+   ],
+   "month": [
+    110,
+    120
+   ],
+   "year": [
+    95,
+    110
+   ]
+  },
+  "buter_dal": {
+   "min": 120,
+   "max": 120,
+   "unit": "kg",
+   "date": null,
+   "source": "estimate"
+  },
+  "khesari": {
+   "min": 85,
+   "max": 85,
+   "unit": "kg",
+   "date": null,
+   "source": "estimate"
+  },
+  "mashkalai": {
+   "min": 200,
+   "max": 200,
+   "unit": "kg",
+   "date": null,
+   "source": "estimate"
   }
  }
 }

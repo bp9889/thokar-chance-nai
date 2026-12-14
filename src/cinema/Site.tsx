@@ -9,7 +9,7 @@ import seed from '../../public/prices.json'
 // Prices as of this build, so the page shows real prices even before (or without) the fetch below.
 applyLive(seed as unknown as Live)
 import { ModeSwitch, Sky, THEME_CSS, useMode } from './theme'
-import { AppBanner, AppCard, PostCredit, ListControl, ListFab, OfflineNote, SeasonCalendar, ShareList, ShostaBoard, ThokseNaki, Trend } from './features'
+import { AppBanner, AppCard, DalNews, PostCredit, ListControl, ListFab, OfflineNote, SeasonCalendar, ShareList, ShostaBoard, ThokseNaki, Trend } from './features'
 
 const chat: ChatSkin = {
   wrap: 'bg-[#F4E3C1] text-[#1A0B07] shadow-[8px_8px_0_var(--deep)]', seller: 'bg-white text-[#1A0B07] ring-2 ring-[#1A0B07]', me: 'bg-[#C4161C] text-[#FFF1D6] ring-2 ring-[#1A0B07]',
@@ -114,7 +114,7 @@ export default function Site() {
   const cur = b.board.find((i) => i.id === sel) ?? b.board[0]
   const short = !allRows && !b.q && b.board.length > SHORT
   const pick = (id: string) => { b.setQ(''); b.setCat('all'); setSel(id); setAllRows(true); document.getElementById('now-cholche')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
-  const fruitCount = ITEMS.filter((i) => i.cat === 'fruit').length, vegCount = ITEMS.length - fruitCount
+  const fruitCount = ITEMS.filter((i) => i.cat === 'fruit').length, dalCount = ITEMS.filter((i) => i.cat === 'dal').length, vegCount = ITEMS.length - fruitCount - dalCount
 
   return (
     <div className="tcn relative min-h-[100dvh] overflow-x-clip" data-d="3" data-m={mode} style={{ fontFamily: BN }}>
@@ -183,7 +183,7 @@ export default function Site() {
                     <span className="pw-brush block" style={{ animationDelay: '600ms' }}>চান্স <span style={{ fontFamily: POSTER, fontSize: '0.62em' }}>NAI</span></span>
                   </h1>
                   <p className="mt-5 text-[clamp(1.4rem,3.2vw,2.3rem)] leading-tight font-bold" style={{ fontVariationSettings: '"wdth" 80' }}>Ajker bazar er ashol দাম.</p>
-                  <p className="mt-1 max-w-[36ch] text-lg">Ek kilo alu, hajar ta question. {vegCount} rokom sobji, shak, moshla ar {fruitCount} rokom fol, dam shoho.</p>
+                  <p className="mt-1 max-w-[36ch] text-lg">Ek kilo alu, hajar ta question. {vegCount} rokom sobji, shak, moshla, {dalCount} rokom dal ar {fruitCount} rokom fol, dam shoho.</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a href="#dor-dam" className="kc-press pw-wig rounded-[4px] bg-[#C4161C] px-6 py-3 text-xl font-bold text-[#FFD21F] shadow-[4px_4px_0_#1A0B07]">Bargain with Kashem bhai</a>
                     <a href="#now-cholche" className="kc-press pw-wig rounded-[4px] bg-[#1A0B07] px-6 py-3 text-xl font-bold text-[#F4E3C1] shadow-[4px_4px_0_#C4161C]">Now চলছে</a>
@@ -221,7 +221,7 @@ export default function Site() {
           {/* NOW CHOLCHE */}
           <section id="now-cholche" className="mx-auto max-w-[1180px] scroll-mt-6 px-4 pb-32 md:px-6">
             <div className="rv rv-brush"><h2 style={extrude('clamp(3rem,8vw,5.5rem)', '#FFD21F', '#C4161C')}><span style={{ fontFamily: POSTER, fontSize: '.7em' }}>NOW </span>চলছে</h2></div>
-            <p className="mt-2 text-lg text-[var(--soft)]">{ITEMS.length} items: sobji, shak, moshla ar fol. Naam e hover korun ba tap korun, poster ta dekhben.</p>
+            <p className="mt-2 text-lg text-[var(--soft)]">{ITEMS.length} items: sobji, shak, moshla, dal ar fol. Naam e hover korun ba tap korun, poster ta dekhben.</p>
             <div className="flex flex-col">
             <Caution className="mt-6 max-md:order-2" updated={updated} />
             <div className="mt-8 flex flex-wrap items-center gap-3 max-md:order-1 max-md:mt-6">
@@ -297,6 +297,7 @@ export default function Site() {
       )}
 
       {page === 'home' && <ListFab b={b} open={() => go('list')} />}
+      {page === 'home' && <DalNews onShow={() => { b.setQ(''); b.setCat('dal'); document.getElementById('now-cholche')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} />}
       <footer className="relative z-[1] mx-auto max-w-[1180px] px-4 pb-28 md:px-6">
         <AppCard />
         <PostCredit />

@@ -3,7 +3,7 @@ export const IMG: Record<string, string> = {}
 for (const [p, url] of Object.entries(svgs)) IMG[p.split('/').pop()!.replace('.svg', '')] = url
 
 export type Unit = 'kg' | 'piece' | 'bundle' | 'hali' | 'g100'
-export type Item = { id: string; name: string; local: string; cat: 'veg' | 'leaf' | 'fruit' | 'spice'; unit: Unit; min: number; max: number; src: boolean; season: boolean; off: string; date?: string | null; source?: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }
+export type Item = { id: string; name: string; local: string; cat: 'veg' | 'leaf' | 'fruit' | 'spice' | 'dal'; unit: Unit; min: number; max: number; src: boolean; season: boolean; off: string; date?: string | null; source?: string; week?: [number, number]; month?: [number, number]; year?: [number, number] }
 
 // Preview data. src:true = Dhaka market reports, 13 to 16 Nov 2026. src:false = placeholder estimate.
 export const ITEMS: Item[] = [
@@ -76,9 +76,19 @@ export const ITEMS: Item[] = [
   { id: 'kathal', name: 'Jackfruit', local: 'Kathal', cat: 'fruit', unit: 'piece', min: 0, max: 0, src: false, season: false, off: 'Grishmo' },
   { id: 'lichu', name: 'Litchi', local: 'Lichu', cat: 'fruit', unit: 'kg', min: 0, max: 0, src: false, season: false, off: 'Grishmo' },
   { id: 'tormuj', name: 'Watermelon', local: 'Tormuj', cat: 'fruit', unit: 'kg', min: 0, max: 0, src: false, season: false, off: 'Boshonto' },
-  { id: 'jam', name: 'Black plum', local: 'Jam', cat: 'fruit', unit: 'kg', min: 0, max: 0, src: false, season: false, off: 'Grishmo' }
+  { id: 'jam', name: 'Black plum', local: 'Jam', cat: 'fruit', unit: 'kg', min: 0, max: 0, src: false, season: false, off: 'Grishmo' },
+  // Dal: six from TCB's daily Dhaka report (6 Dec 2026); buter, khesari, mashkalai not in TCB, approx. from Dhaka Tribune, Mirpur-1 market, 2 Dec 2026
+  { id: 'moshur_boro', name: 'Red lentil, bold grain', local: 'Moshur (boro dana)', cat: 'dal', unit: 'kg', min: 90, max: 100, src: true, season: false, off: '' },
+  { id: 'moshur_majhari', name: 'Red lentil, medium grain', local: 'Moshur (majhari)', cat: 'dal', unit: 'kg', min: 115, max: 120, src: true, season: false, off: '' },
+  { id: 'moshur_choto', name: 'Red lentil, small grain', local: 'Moshur (choto dana)', cat: 'dal', unit: 'kg', min: 150, max: 160, src: true, season: false, off: '' },
+  { id: 'mug_dal', name: 'Mung dal', local: 'Mug dal', cat: 'dal', unit: 'kg', min: 130, max: 170, src: true, season: false, off: '' },
+  { id: 'anchor_dal', name: 'Yellow split pea', local: 'Anchor dal', cat: 'dal', unit: 'kg', min: 60, max: 75, src: true, season: false, off: '' },
+  { id: 'chola', name: 'Chickpea', local: 'Chola', cat: 'dal', unit: 'kg', min: 110, max: 120, src: true, season: false, off: '' },
+  { id: 'buter_dal', name: 'Split chickpea', local: 'Buter dal', cat: 'dal', unit: 'kg', min: 120, max: 120, src: false, season: false, off: '' },
+  { id: 'khesari', name: 'Grass pea', local: 'Khesari dal', cat: 'dal', unit: 'kg', min: 85, max: 85, src: false, season: false, off: '' },
+  { id: 'mashkalai', name: 'Black gram', local: 'Mashkalai dal', cat: 'dal', unit: 'kg', min: 200, max: 200, src: false, season: false, off: '' }
 ]
-export const BN: Record<string, string> = { "potato": 'আলু', "newpotato": 'নতুন আলু', "onion": 'দেশি পেঁয়াজ', "tomato": 'টমেটো', "cauliflower": 'ফুলকপি', "cabbage": 'বাঁধাকপি', "brinjal": 'লম্বা বেগুন', "chili": 'কাঁচা মরিচ', "shim": 'শিম', "lau": 'লাউ', "korola": 'করলা', "potol": 'পটল', "dherosh": 'ঢেঁড়স', "chichinga": 'চিচিঙ্গা', "jhinga": 'ঝিঙ্গা', "kakrol": 'কাঁকরোল', "borboti": 'বরবটি', "pepe": 'কাঁচা পেঁপে', "kacha_kola": 'কাঁচা কলা', "gajor": 'গাজর', "mula": 'মুলা', "kumra": 'মিষ্টি কুমড়া', "chal_kumra": 'চাল কুমড়া', "shosha": 'শসা', "kochu": 'কচু', "kochur_loti": 'কচুর লতি', "capsicum": 'ক্যাপসিকাম', "misti_alu": 'মিষ্টি আলু', "motorshuti": 'মটরশুঁটি', "broccoli": 'ব্রকলি', "beet": 'বিট', "olkopi": 'ওলকপি', "mocha": 'মোচা', "sajna": 'সজনে', "echor": 'এঁচোড়', "lalshak": 'লাল শাক', "kolmi": 'কলমি শাক', "pui": 'পুঁই শাক', "palong": 'পালং শাক', "data": 'ডাটা শাক', "laushak": 'লাউ শাক', "mulashak": 'মুলা শাক', "kochushak": 'কচু শাক', "dhonepata": 'ধনেপাতা', "ada": 'আদা', "rosun": 'দেশি রসুন', "lebu": 'লেবু', "peyara": 'পেয়ারা', "malta": 'মাল্টা', "komola": 'কমলা', "apel": 'আপেল', "angur": 'আঙুর', "dalim": 'ডালিম', "naspati": 'নাশপাতি', "pepe_paka": 'পাকা পেঁপে', "kola": 'সাগর কলা', "dab": 'ডাব', "anaros": 'আনারস', "jolpai": 'জলপাই', "boroi": 'বরই', "amloki": 'আমলকী', "kamranga": 'কামরাঙা', "sofeda": 'সফেদা', "ata": 'আতা', "khejur": 'খেজুর', "aam": 'আম', "kathal": 'কাঁঠাল', "lichu": 'লিচু', "tormuj": 'তরমুজ', "jam": 'জাম' }
+export const BN: Record<string, string> = { "potato": 'আলু', "newpotato": 'নতুন আলু', "onion": 'দেশি পেঁয়াজ', "tomato": 'টমেটো', "cauliflower": 'ফুলকপি', "cabbage": 'বাঁধাকপি', "brinjal": 'লম্বা বেগুন', "chili": 'কাঁচা মরিচ', "shim": 'শিম', "lau": 'লাউ', "korola": 'করলা', "potol": 'পটল', "dherosh": 'ঢেঁড়স', "chichinga": 'চিচিঙ্গা', "jhinga": 'ঝিঙ্গা', "kakrol": 'কাঁকরোল', "borboti": 'বরবটি', "pepe": 'কাঁচা পেঁপে', "kacha_kola": 'কাঁচা কলা', "gajor": 'গাজর', "mula": 'মুলা', "kumra": 'মিষ্টি কুমড়া', "chal_kumra": 'চাল কুমড়া', "shosha": 'শসা', "kochu": 'কচু', "kochur_loti": 'কচুর লতি', "capsicum": 'ক্যাপসিকাম', "misti_alu": 'মিষ্টি আলু', "motorshuti": 'মটরশুঁটি', "broccoli": 'ব্রকলি', "beet": 'বিট', "olkopi": 'ওলকপি', "mocha": 'মোচা', "sajna": 'সজনে', "echor": 'এঁচোড়', "lalshak": 'লাল শাক', "kolmi": 'কলমি শাক', "pui": 'পুঁই শাক', "palong": 'পালং শাক', "data": 'ডাটা শাক', "laushak": 'লাউ শাক', "mulashak": 'মুলা শাক', "kochushak": 'কচু শাক', "dhonepata": 'ধনেপাতা', "ada": 'আদা', "rosun": 'দেশি রসুন', "lebu": 'লেবু', "peyara": 'পেয়ারা', "malta": 'মাল্টা', "komola": 'কমলা', "apel": 'আপেল', "angur": 'আঙুর', "dalim": 'ডালিম', "naspati": 'নাশপাতি', "pepe_paka": 'পাকা পেঁপে', "kola": 'সাগর কলা', "dab": 'ডাব', "anaros": 'আনারস', "jolpai": 'জলপাই', "boroi": 'বরই', "amloki": 'আমলকী', "kamranga": 'কামরাঙা', "sofeda": 'সফেদা', "ata": 'আতা', "khejur": 'খেজুর', "aam": 'আম', "kathal": 'কাঁঠাল', "lichu": 'লিচু', "tormuj": 'তরমুজ', "jam": 'জাম', "moshur_boro": 'মসুর ডাল (বড় দানা)', "moshur_majhari": 'মসুর ডাল (মাঝারি দানা)', "moshur_choto": 'মসুর ডাল (ছোট দানা)', "mug_dal": 'মুগ ডাল', "anchor_dal": 'অ্যাংকর ডাল', "chola": 'ছোলা', "buter_dal": 'বুটের ডাল', "khesari": 'খেসারি ডাল', "mashkalai": 'মাষকলাই ডাল' }
 const bnDigits = '০১২৩৪৫৬৭৮৯'
 export const toBn = (v: number | string) => String(v).replace(/[0-9]/g, (d) => bnDigits[Number(d)])
 export const tkBn = (a: number, b: number) => (a === b ? `${toBn(a)} টাকা` : `${toBn(a)}–${toBn(b)} টাকা`)
@@ -106,6 +116,7 @@ export const CATS = [
   { id: 'leaf', label: 'Shak' },
   { id: 'fruit', label: 'Fol' },
   { id: 'spice', label: 'Moshla' },
+  { id: 'dal', label: 'Dal' },
 ]
 export const UPDATED = 'Preview data from Dhaka market reports, Oct to Nov 2026'
 export const tk = (a: number, b: number) => (a === b ? `Tk ${a}` : `Tk ${a}–${b}`)
@@ -118,7 +129,7 @@ export function qtyText(i: Item, q: number) {
 }
 export const ASK_BN: Record<string, string> = { potato: 'আধা কেজি আলু', cauliflower: 'একটা ফুলকপি', chili: '২৫০ গ্রাম কাঁচা মরিচ', tomato: 'আধা কেজি টমেটো', lalshak: 'এক আঁটি লাল শাক' }
 export const GUIDE_BN: Record<string, string> = { potato: 'আধা কেজি আলু, মোটামুটি ৪–৫টা মাঝারি', onion: 'আধা কেজি পেঁয়াজ, মোটামুটি ৬–৮টা ছোট দেশি', tomato: 'আধা কেজি টমেটো, মোটামুটি ৪–৫টা মাঝারি', korola: 'আধা কেজি করলা, মোটামুটি ৩–৪টা' }
-export const CAT_BN: Record<string, string> = { all: 'সব', season: 'এই মৌসুমে', veg: 'সবজি', leaf: 'শাক', fruit: 'ফল' }
+export const CAT_BN: Record<string, string> = { all: 'সব', season: 'এই মৌসুমে', veg: 'সবজি', leaf: 'শাক', fruit: 'ফল', dal: 'ডাল' }
 
 /** Dhaka "today" as YYYY-MM-DD. */
 export const dhakaToday = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10)

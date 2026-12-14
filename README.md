@@ -1,6 +1,6 @@
 # THOKAR চান্স NAI
 
-**Ajker bazar er ashol dam.** Today's usual retail prices for 70 fruits, vegetables, shak and moshla in Dhaka, with a bargaining game (Dor-দাম with Kashem bhai) and a bazar list that tells you how much cash to carry.
+**Ajker bazar er ashol dam.** Today's usual retail prices for 79 fruits, vegetables, shak, moshla and dal in Dhaka, with a bargaining game (Dor-দাম with Kashem bhai) and a bazar list that tells you how much cash to carry.
 
 ## How prices stay fresh
 - `scripts/update-prices.mjs` pulls TCB's (Trading Corporation of Bangladesh) daily Dhaka retail price report and saves today, last week, last month and last year ranges.

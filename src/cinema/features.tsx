@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { BN, POSTER, extrude, halftone } from './common'
 
 export const SITE = 'thokar-chance-nai.vercel.app'
-const CAT_NAME: Record<Item['cat'], string> = { veg: 'Sobji', leaf: 'Shak', fruit: 'Fol', spice: 'Moshla' }
+const CAT_NAME: Record<Item['cat'], string> = { veg: 'Sobji', leaf: 'Shak', fruit: 'Fol', spice: 'Moshla', dal: 'Dal' }
 
 /* ---------- price arrows ---------- */
 export function Trend({ i, vs = 'week', className }: { i: Item; vs?: 'week' | 'month'; className?: string }) {
@@ -394,5 +394,34 @@ export function PostCredit() {
         </a>
       </div>
     </section>
+  )
+}
+
+/* ---------- One-time "notun show" note: dal added (Dec 2026) ---------- */
+// Shown once, only to people who visited before this update. Every earlier visit saved 'tcn-list'
+// (even an empty list), so it is read here at load, before this visit writes it.
+const NEWS_ID = 'dal-2026-12'
+const RETURNING = (() => { try { return ['tcn-list', 'tcn-mode', 'tcn-app-no'].some((k) => localStorage.getItem(k) !== null) } catch { return false } })()
+
+export function DalNews({ onShow }: { onShow: () => void }) {
+  const [open, setOpen] = useState(() => {
+    try {
+      if (localStorage.getItem('tcn-news') === NEWS_ID) return false
+      if (!RETURNING) { localStorage.setItem('tcn-news', NEWS_ID); return false } // new visitors already see the dals
+      return true
+    } catch { return false }
+  })
+  // Count it as seen once it has been on screen, so a reload doesn't show it again.
+  useEffect(() => { if (open) try { localStorage.setItem('tcn-news', NEWS_ID) } catch { /* private mode */ } }, [open])
+  if (!open) return null
+  return (
+    <div role="status" aria-live="polite"
+      className="pw-slap fixed inset-x-3 z-40 rounded-[8px] bg-[#C4161C] p-4 pr-12 text-[#FFF1D6] shadow-[5px_5px_0_#1A0B07] ring-2 ring-[#1A0B07] md:right-auto md:left-6 md:max-w-sm"
+      style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 5.5rem)', animationDuration: '420ms' }}>
+      <p className="text-lg leading-none text-[#FFD21F]" style={{ fontFamily: POSTER }}>NOTUN SHOW!</p>
+      <p className="mt-2 leading-snug">Ek dorshok er request e: shob dal ekhon Now চলছে te. Moshur, mug, chola, khesari, mashkalai, sob ache :3</p>
+      <button type="button" onClick={() => { setOpen(false); onShow() }} className="kc-press mt-3 h-11 cursor-pointer rounded-[4px] bg-[#FFD21F] px-4 font-bold text-[#1A0B07] shadow-[3px_3px_0_#1A0B07]">Dal dekhun</button>
+      <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="kc-press absolute top-1.5 right-1.5 grid size-11 cursor-pointer place-items-center rounded-full text-2xl leading-none">×</button>
+    </div>
   )
 }
