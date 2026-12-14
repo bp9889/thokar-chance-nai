@@ -253,7 +253,13 @@ async function main() {
   const results = []
   // DAM's report form doesn't return data to scripts yet; enable with DAM=1 once that's sorted
   for (const fn of process.env.DAM === '1' ? [fromTCB, fromDAM] : [fromTCB]) {
-    try { const r = await fn(); results.push(r); log(`${r.name}: ${r.rows.length} rows, report date ${r.date}`) } catch (e) { log(`${fn.name} failed: ${e.message}${e.cause ? ' (' + (e.cause.code || e.cause.message) + ')' : ''}`) }
+    try {
+      const r = await fn()
+      // Never go backwards: TCB sometimes posts only a scanned PDF, so its newest Excel can be days older than prices already stored.
+      const have = data.sources[r.name]?.date
+      if (have && r.date < have) { log(`${r.name}: report ${r.date} is older than stored ${have}, skipped`); continue }
+      results.push(r); log(`${r.name}: ${r.rows.length} rows, report date ${r.date}`)
+    } catch (e) { log(`${fn.name} failed: ${e.message}${e.cause ? ' (' + (e.cause.code || e.cause.message) + ')' : ''}`) }
   }
   let changed = 0
   const touched = []
@@ -263,6 +269,7 @@ async function main() {
     for (const src of results) { // later sources (DAM, market-level) override TCB when both have the item
       const got = pick(src.rows, id)
       if (!got) continue
+      if (prev.date && src.date < prev.date) continue // this item already has a newer price
       if (!sane(prev, got)) { log(`skip ${id}: ${JSON.stringify(got)} looks wrong vs ${prev.min}-${prev.max}`); continue }
       // TCB rows also carry last week's, last month's and last year's range: today min/max, week min/max,
       // month min/max, month change %, year min/max, year change %.
