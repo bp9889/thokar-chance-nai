@@ -91,7 +91,7 @@ function Caution({ className, updated }: { className?: string; updated: string |
       <div>
         <p className="text-2xl leading-none md:text-3xl" style={{ fontFamily: POSTER }}>SAVDHAN! Dam ektu upor nich hobei :3</p>
         <p className="mt-2 max-w-[62ch] text-lg leading-snug">Bhai, ekhane ja dekhchen ta Dhaka-r bazar er <b>usual range</b>. Area, quality ar shokal bikal bhede dam ektu edik odik hoy, oita normal. Kintu MAMA jodi range theke onek beshi chay? Tokhon shundor kore boilen: <b>"Eto na MAMA PLSS."</b></p>
-        <p className="mt-2 text-sm opacity-80">Alu, peyaj, rosun, ada, kacha morich, begun, shosha, lebu ar khejur er dam daily auto update hoy TCB er Dhaka report theke. Baki gula "approx.", mane rough estimate. "Update pending" mane 7 din er beshi fresh report nai.</p>
+        <p className="mt-2 text-sm opacity-80">Alu, peyaj, rosun, ada, kacha morich, begun, shosha, lebu, khejur ar 6 rokom dal (moshur, mug, anchor, chola) er dam daily auto update hoy TCB er Dhaka report theke. Baki gula "approx.", mane rough estimate. "Update pending" mane 7 din er beshi fresh report nai.</p>
       </div>
     </aside>
   )
